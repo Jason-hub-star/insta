@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>브리딩 피드 작업실</title>
+<style>
+__CATALOG_CSS__
+__EDITOR_CSS__
+__SEQUENCE_CSS__
+</style>
+<header class="bar">
+  <div class="inner">
+    <div class="brand"><img src="data:image/svg+xml;base64,__HEADER_LOGO__" alt="Breeding"><span>피드 작업실</span></div>
+    <div class="topbuttons"><button id="sourceBtn" class="plain">참고 게시물</button><button id="savedBtn" class="pill" aria-pressed="false"><span class="bookmark" aria-hidden="true"></span><span id="savedText">담은 후보 0</span></button></div>
+  </div>
+</header>
+<main>
+  <section class="headline" aria-labelledby="draftHeading">
+    <h1 id="draftHeading">새 피드 만들기</h1>
+    <p>주제와 담을 내용을 고르면 어울리는 초안 세 가지를 보여 드려요.</p>
+    <form id="draftForm" class="draft-form" autocomplete="off">
+      <fieldset><legend>무슨 피드를 만들까요?</legend><div id="draftTopics" class="draft-chips draft-topics"></div></fieldset>
+      <fieldset><legend>어떤 내용을 담을까요?</legend><div id="draftChips" class="draft-chips"></div></fieldset>
+      <label class="draft-message">어떤 글을 만들까요?
+        <textarea id="draftMessage" name="feed-message" rows="3" maxlength="3000" placeholder="예: 지난 행사 후기야. 어떤 날이었는지 전하고, 브리딩이 이 행사를 준비한 이유도 담고 싶어."></textarea>
+      </label>
+      <div class="draft-uploads">
+        <input class="sr" id="draftPhotos" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp">
+        <label class="plain draft-photo-pick" for="draftPhotos">사진 추가</label>
+        <input class="sr" id="draftPhotoFolder" type="file" webkitdirectory>
+        <label class="plain draft-photo-pick" for="draftPhotoFolder">사진 폴더 추가</label>
+        <p id="draftPhotoStatus" role="status"></p>
+      </div>
+      <ol id="draftPhotoList" class="draft-photo-list" aria-label="고른 사진" hidden></ol>
+      <div id="draftFields" class="draft-fields" hidden></div>
+      <div class="draft-form-actions"><button type="submit" class="pill" id="draftSubmit">추천 초안 보기</button><a href="#listTitle">전체 시안 보기 ↓</a></div>
+      <p id="draftStatus" role="status" hidden></p>
+    </form>
+    <section id="draftResults" class="draft-results" aria-labelledby="draftResultTitle" hidden>
+      <h2 id="draftResultTitle" tabindex="-1">추천 초안 3개</h2>
+      <p id="draftChoiceStatus" role="status"></p>
+      <div id="draftChoices" class="draft-choices"></div>
+    </section>
+  </section>
+  <section id="singles">
+    <section class="results"><h2 id="listTitle" tabindex="-1" aria-live="polite"></h2><button class="copy" id="copy" hidden>후보 목록 복사</button></section>
+    <div class="controls"><button type="button" class="pill" id="sequenceMode" aria-haspopup="dialog">여러 장 모아 만들기</button>
+      <div class="inputs"><label class="sr" for="photo">필요한 사진 수</label><select id="photo"><option value="">사진 수 전체</option></select><label class="sr" for="query">시안 검색</label><input id="query" type="search" placeholder="시안 검색"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div id="empty" class="empty" hidden><h3></h3><button class="plain" id="reset">전체 시안 보기</button></div>
+    <p id="status" class="status" role="status"></p></section>
+</main>
+<dialog id="sequences" aria-label="피드 구성">
+  <div class="dialoghead"><strong>피드 구성</strong><button type="button" id="seqClose" class="close" aria-label="피드 구성 닫기">×</button></div>
+  <div id="seqShelf">
+    <div class="seq-heading">
+      <div><h2>어떻게 엮을까요?</h2><p>사진에 어울리는 흐름을 고르거나 빈 순서에서 시작하세요.</p></div>
+      <button class="plain" id="seqBlank">빈 순서로 시작</button></div>
+    <section id="seqSavedSection" hidden><h3>저장한 피드 초안</h3>
+      <div id="seqSaved" class="seq-recipes"></div>
+    </section>
+    <label class="seq-length">장 수 <select id="seqLength"><option value="">모든 장 수</option></select></label>
+    <div id="seqRecipes" class="seq-recipes"></div>
+  </div>
+  <section id="seqWorkbench" hidden>
+    <div class="seq-heading"><button class="plain" id="seqBack">← 구성 목록</button><button class="pill" id="seqSave">초안 저장</button></div>
+    <label class="seq-name">피드 이름<input id="seqName" maxlength="80" placeholder="예: 이번 주에 전할 소식"></label>
+    <details id="seqMessage" hidden><summary>처음 적은 작업 요청</summary><p id="seqMessageText"></p></details>
+    <label class="seq-name seq-caption" id="seqCoverLabel" hidden>표지 문구<textarea id="seqCover" rows="2" maxlength="75"></textarea></label>
+    <label class="seq-name seq-caption">게시글 문구<textarea id="seqCaption" rows="4" placeholder="인스타그램에 올릴 글을 여기에 적으세요."></textarea></label>
+    <button type="button" id="seqCopyCaption" class="plain" hidden>게시글 문구 복사</button>
+    <p id="seqFlow"></p>
+    <ol id="seqSlides"></ol>
+    <div class="seq-add"><label for="seqPicker">추가할 시안</label><select id="seqPicker"></select><button class="plain" id="seqAdd">한 장 추가</button></div>
+    <p class="seq-note">순서는 장 번호를 끌거나 앞뒤 버튼으로 바꿔요. 바꾼 사진과 이미지 위 문구는 각 장에서 편집 파일로 저장해 주세요.</p>
+  </section>
+  <p id="seqStatus" role="status"></p>
+</dialog>
+<dialog id="detail">
+  <div class="dialoghead"><span id="dMeta"></span><button class="close" aria-label="닫기">×</button></div>
+  <div class="detailbody"><img id="dImg" alt="">
+    <div><h2 id="dTitle"></h2><p id="dUse"></p><button type="button" class="pill start-edit" id="openEditor">이 시안으로 편집</button><h3>예시 문구</h3><p id="copySample"></p><h3>강조할 문구</h3><p id="focusPhrase"></p><h3>새 사진에 쓸 때</h3><p id="writeRule"></p><h3>준비할 재료</h3><p id="dFields"></p><h3>구성 참고</h3><p id="dRef"></p><button class="pill detailSave" id="detailSave"></button></div>
+  </div>
+  <details id="briefArea"><summary>시안 자세히 보기</summary>
+    <div class="briefTop"><button class="pill" id="copyBrief">디자인 메모 복사</button></div>
+    <p class="noteText">브리딩 시안 1080 × 1350px 기준 · 자간 0%. 좌표는 프레임 왼쪽 위에서 보이는 글자까지의 거리입니다.</p>
+    <details id="layerDetail"><summary>글꼴 · 크기 · 정렬 · 좌표 보기</summary>
+      <div class="scrollTable">
+        <table>
+          <thead>
+            <tr><th>문구</th><th>글꼴</th><th>크기 / 행간</th><th>정렬 · 색</th><th>(X, Y) · 폭</th></tr>
+          </thead>
+          <tbody id="layerRows"></tbody>
+        </table>
+      </div>
+    </details>
+    <p id="logoRule" class="noteText"></p><p id="fadeRule" class="noteText"></p><textarea id="fallbackCopy" hidden aria-label="복사용 작업 메모" readonly></textarea>
+    <div id="briefStatus" role="status"></div>
+    <div id="desktopRequest" hidden><button type="button" class="pill" id="askCodex">시안 개선 문의</button><p id="requestStatus" role="status"></p></div>
+  </details>
+</dialog>
+<dialog id="sources">
+  <div class="dialoghead"><span>조사 자료</span><button class="close" aria-label="닫기">×</button></div>
+  <div class="sources"><h2>참고 게시물</h2><p><a class="guideLink" href="docs/피그마-문구와-조판.md">브리딩 글쓰기 가이드 열기</a> · <a href="클투-조사-찾아보기.html">클투 피드 모아 보기 ↗</a></p><p id="researchScope"></p><p><a class="guideLink" href="docs/evidence/feed-catalog-close.md">안쪽 장에서 찾은 세 구도의 출처 보기</a></p><h3>추가로 살펴본 게시물</h3>
+    <ul id="newSources"></ul>
+    <details><summary id="oldSourcesLabel">이전 조사 보기</summary>
+      <ul id="oldSources"></ul>
+    </details>
+  </div>
+</dialog>
+<script id="data" type="application/json">__CARDS__</script>
+<script id="refs" type="application/json">__REFS__</script>
+<script>__CATALOG_JS__</script>
+<script>__FIGMA_BRIEF__</script>
+<script>__SCENES__</script>
+<script>__PAINT__</script>
+<script>__PROJECT_FILE__</script>
+<script>__EDITOR__</script>
+<script>__FEED_PHOTOS__</script>
+<script>__SEQUENCE__</script>
+<script>__DRAFTS__</script>
+</html>

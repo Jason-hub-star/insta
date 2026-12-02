@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클투 게시물 조사</title><style>
+:root{--ink:#1e3d32;--muted:#62746a;--line:#dce5da;--paper:#f7f9f2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);line-height:1.5}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:#285c42;text-underline-offset:3px}
+header{background:#fffefb;border-bottom:1px solid var(--line)}.wrap{max-width:1280px;margin:auto;padding:0 28px}
+.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:15px;font-weight:800;letter-spacing:-.02em}.brand span{color:var(--muted);font-weight:500;margin-left:10px}
+main{padding-bottom:72px}.intro{padding:48px 0 24px}.eyebrow{color:#729062;font-size:12px;font-weight:800;letter-spacing:.09em}.intro h1{font-size:clamp(29px,4vw,44px);letter-spacing:-.05em;line-height:1.15;margin:9px 0 13px}.intro p{margin:0;color:var(--muted);max-width:720px;font-size:14px}
+.guides{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}.guides a{padding:7px 12px;border:1px solid #cad8c8;border-radius:100px;font-size:12px;text-decoration:none;background:#fff}.guides a:hover{background:#eff7e8}
+.controls{padding:20px;background:#fffefb;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 24px #203e2b08}.search input{width:100%;background:#f8faf5;border:1px solid #ccdaca;border-radius:9px;padding:12px 14px;outline:none}.search input:focus{border-color:#719f64;box-shadow:0 0 0 3px #dceecf}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.filters select,.filters button{border:1px solid #d5e0d2;background:#fff;border-radius:8px;padding:9px 12px;font-size:13px}.filters button[aria-pressed=true]{background:#dcefc6;border-color:#8eaf77}.filters .reset{margin-left:auto}
+.resultsbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 15px}.resultsbar h2{font-size:16px;margin:0}.resultsbar p{font-size:12px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{display:flex;flex-direction:column;min-width:0;background:#fffefb;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 20px #1b3b2707}
+.cardtop{display:flex;align-items:flex-start;gap:10px}.meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tag{font-size:11px;color:#42634d;background:#eaf2df;padding:4px 8px;border-radius:100px}.id{font-size:11px;color:#95a298;font-family:ui-monospace,monospace}.bookmark{margin-left:auto;background:none;border:1px solid #d5e2d1;border-radius:8px;padding:5px 9px;font-size:12px;white-space:nowrap}.bookmark[aria-pressed=true]{background:#dcefc6;border-color:#8eaf77}
+.card h3{font-size:17px;line-height:1.35;letter-spacing:-.025em;margin:14px 0 10px}.excerpt{padding:10px 12px;background:#f5f8ef;border-left:3px solid #b6d394;border-radius:0 7px 7px 0;font-size:13px;color:#2d4839;overflow-wrap:anywhere}.excerpt small{display:block;font-size:10px;color:#788b7c;margin-bottom:3px}.missing{font-size:12px;color:#8b9a8f;margin:2px 0 8px}
+dl{display:grid;grid-template-columns:65px 1fr;gap:5px 8px;margin:14px 0 0;font-size:12px}dt{color:#89998b}dd{margin:0;overflow-wrap:anywhere}.more{margin-top:10px}.more summary{cursor:pointer;font-size:12px;color:#53745c}.more p{font-size:12px;color:#5e7062;overflow-wrap:anywhere}.cardfoot{margin-top:auto;padding-top:16px}.cardfoot a{font-size:13px;font-weight:700;text-decoration:none}.cardfoot a:hover{text-decoration:underline}
+.empty{grid-column:1/-1;text-align:center;padding:48px;color:var(--muted)}.pager{display:flex;justify-content:center;align-items:center;gap:14px;margin:25px 0}.pager button{border:1px solid #c9d8c6;background:white;border-radius:8px;padding:8px 13px}.pager button:disabled{opacity:.4;cursor:default}.pager span{font-size:13px;color:var(--muted)}
+:focus-visible{outline:3px solid #a2cc7d;outline-offset:2px}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.wrap{padding:0 16px}.brand span{display:none}.intro{padding-top:30px}.intro h1{font-size:31px}.grid{grid-template-columns:1fr}.filters select{flex:1 1 44%;min-width:0}.filters .reset{margin-left:0}.resultsbar{align-items:flex-start;flex-direction:column;gap:3px}.card{padding:16px}.controls{padding:14px}}
+.diagram{margin:14px 0 6px;display:flex;align-items:center;gap:16px}.diagram-page{position:relative;width:102px;flex:none;overflow:hidden;border:1px solid #b7c4b5;border-radius:5px;background:#f0f3eb}.diagram-page i{position:absolute;display:block;background:#adbdac;border-radius:1px}.diagram-page i.large{background:#25744b}.diagram figcaption{color:#566b5d;font-size:12px;max-width:22ch}.slots summary{cursor:pointer}.filters select{max-width:100%}.template-links{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:13px}.template-label{font-size:11px;color:#61766a}.template-links .template-link{display:inline-block;padding:7px 10px;border-radius:8px;background:#edf5e9;color:#245a3c;line-height:1.35}.template-links .template-link:hover{background:#dbeed4}</style></head>
+<body><header><div class="wrap top"><div class="brand">BREEDING <span>레퍼런스 노트</span></div><a href="피드-템플릿-도감.html">사진·문구 편집 도감</a></div></header>
+<main class="wrap"><section class="intro"><h1>클투 게시물 조사</h1><p>제이슨 계정으로 확인한 클투 메인 피드의 원본 링크 2,263개입니다. 2026년 12월 2일 프로필 표시 수는 2,264개였고, 한 건은 식별하지 못했습니다. 제목·장소·문구로 검색하고 참고할 게시물을 담아 두세요.</p><nav class="guides" aria-label="조사 문서"></nav></section>
+<section class="controls" aria-label="게시물 검색"><div class="search"><input id="query" type="search" placeholder="검색어를 입력하세요" aria-label="게시물 검색"></div>
+<div class="filters"><select id="pattern" aria-label="직접 본 표지 구도"><option value="">전체 표지 구도</option></select><select id="position" aria-label="자동 감지한 글자 위치"><option value="">전체 글자 위치</option></select><select id="kind" aria-label="형식"><option value="">전체 형식</option></select><select id="status" aria-label="확인 단계"><option value="">전체 확인 단계</option></select><select id="info" aria-label="담긴 정보"><option value="">전체 정보</option></select><button id="saved" aria-pressed="false">담은 게시물 <span id="savedCount">0</span></button><button id="reset" class="reset">초기화</button></div></section>
+<div class="resultsbar"><h2 id="resultTitle">게시물</h2><p id="scope"></p></div><div id="grid" class="grid"></div>
+<div class="pager"><button id="prev">이전</button><span id="page"></span><button id="next">다음</button></div></main>
+<script type="application/json" id="archive">__ARCHIVE_DATA__</script>
+<script>
+(() => {
+ const data=JSON.parse(document.querySelector('#archive').textContent), posts=data.posts;
+ const $=s=>document.querySelector(s), grid=$('#grid'), key='cltoo-research-shortlist-v1', perPage=36;
+ let selected=new Set(), current=1;
+ try{const value=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(value)) selected=new Set(value.filter(v=>typeof v==='string'));}catch{}
+ function store(){try{localStorage.setItem(key,JSON.stringify([...selected]));}catch{}}
+ function addOption(select,text){const el=document.createElement('option');el.value=text;el.textContent=text;select.append(el)}
+ const fieldCounts=new Map();for(const p of posts){for(const f of (p.info||'').split(' · ')){if(f.length<=18)fieldCounts.set(f,(fieldCounts.get(f)||0)+1)}}
+ for(const [selector,values] of [['#pattern',posts.map(p=>p.pattern)],['#position',posts.map(p=>p.ocr)],['#kind',posts.map(p=>p.format)],['#status',posts.map(p=>p.status)],['#info',[...fieldCounts.keys()].filter(f=>fieldCounts.get(f)>=3)]]){
+   [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko')).forEach(v=>addOption($(selector),v))
+ }
+ for(const guide of data.guides){const a=document.createElement('a');a.href=guide.href;a.textContent=guide.name;if(guide.download)a.download=decodeURIComponent(guide.href);$('.guides').append(a)}
+ function element(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
+ function pair(dl,name,value){if(!value)return;dl.append(element('dt','',name),element('dd','',value))}
+ function render(){
+   const query=$('#query').value.trim().toLocaleLowerCase(), kind=$('#kind').value, status=$('#status').value, info=$('#info').value, only=$('#saved').getAttribute('aria-pressed')==='true';
+   const results=posts.filter(p=>(!query||[p.subject,p.info,p.idea,p.description,p.excerpt,p.keys,p.shot,p.template,p.source_owner,p.id,p.visual,p.visual_idea,p.ocr,p.owner,p.status].join(' ').toLocaleLowerCase().includes(query))&&(!$('#pattern').value||p.pattern===$('#pattern').value)&&(!$('#position').value||p.ocr===$('#position').value)&&(!kind||p.format===kind)&&(!status||p.status===status)&&(!info||(p.info||'').split(' · ').includes(info))&&(!only||selected.has(p.id)));
+   const pages=Math.max(1,Math.ceil(results.length/perPage));current=Math.min(current,pages);grid.replaceChildren();
+   $('#resultTitle').textContent=(only?'담은 게시물 ':'게시물 ')+results.length+'개';
+   $('#scope').textContent='대장 '+posts.length+'개 · 원문 첫 문구 '+posts.filter(p=>p.excerpt).length+'개 · 직접 본 표지 '+posts.filter(p=>p.visual).length+'개';
+   $('#savedCount').textContent=selected.size;$('#page').textContent=current+' / '+pages;$('#prev').disabled=current<=1;$('#next').disabled=current>=pages;
+   if(!results.length){grid.append(element('p','empty','조건에 맞는 게시물이 없습니다.'));return}
+   for(const p of results.slice((current-1)*perPage,current*perPage)){
+     const card=element('article','card'), top=element('div','cardtop'), meta=element('div','meta');
+     meta.append(element('span','tag',p.format||'형식 확인 중'),element('span','id',p.id));top.append(meta);
+     const save=element('button','bookmark',selected.has(p.id)?'담았어요':'담기');save.setAttribute('aria-pressed',String(selected.has(p.id)));save.setAttribute('aria-label',p.id+' 게시물 '+(selected.has(p.id)?'담기 취소':'담기'));
+     save.addEventListener('click',()=>{selected.has(p.id)?selected.delete(p.id):selected.add(p.id);store();render()});top.append(save);card.append(top,element('h3','',p.subject||'소재 확인 중'));
+     if(p.excerpt){const excerpt=element('div','excerpt');excerpt.append(element('small','','원문 발췌 · 공개 임베드 캡션'+(p.source_owner?' @'+p.source_owner:'')),document.createTextNode('“'+p.excerpt+'…”'));card.append(excerpt)}
+     else card.append(element('p','missing',p.status.includes('공개 설명')?'개별 게시물의 공개 설명에서 주제를 확인했습니다.':'공개 캡션 미확인'));
+     const dl=element('dl');pair(dl,'담긴 정보',p.info);pair(dl,'확인 단계',p.status);pair(dl,'계정',p.owner);if(p.visual)pair(dl,'직접 관찰',p.visual);if(p.visual_coverage)pair(dl,'관찰 근거',p.visual_coverage);card.append(dl);
+     if(p.idea||p.description||p.visual_idea||p.ocr||p.shot||p.template){const detail=element('details','more');detail.append(element('summary','','메모 보기'));if(p.visual_idea)detail.append(element('p','','표지 적용 예시 · '+p.visual_idea));if(p.ocr)detail.append(element('p','auto-detection','문자 위치 자동 감지 · '+p.ocr));if(p.idea)detail.append(element('p','','반려견 피드 제안 · '+p.idea));if(p.shot)detail.append(element('p','','준비할 사진과 정보 · '+p.shot));if(p.description)detail.append(element('p','',p.description));card.append(detail)}
+     if(p.layout?.boxes.length){
+       const d=element('details','more slots'), summary=element('summary','','글자 배치 보기');
+       const figure=element('figure','diagram'), frame=element('div','diagram-page');
+       frame.style.aspectRatio=p.layout.width+'/'+p.layout.height;
+       frame.setAttribute('aria-hidden','true');
+       for(const [x,y,w,h] of p.layout.boxes){
+         const bar=element('i',h>=4.5?'large':'');
+         Object.assign(bar.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+         frame.append(bar);
+       }
+       figure.append(frame,element('figcaption','','표지에서 읽힌 글자 자리입니다. 진한 초록은 큰 글자이며, 사진 속 간판이나 로고도 포함될 수 있습니다.'));
+       d.append(summary,figure);card.append(d);
+     }
+     const foot=element('div','cardfoot');
+     if(p.templates?.length){
+       const group=element('div','template-links');
+       group.append(element('span','template-label','연결된 피드 템플릿'));
+       for(const t of p.templates){
+         const label=t.id+' · '+t.title+(t.slide?' · 원본 '+t.slide+'장 참고':'');
+         const link=element('a','template-link',label+' ↗');
+         link.href='피드-템플릿-도감.html?template='+encodeURIComponent(t.id);
+         group.append(link);
+       }
+       foot.append(group);
+     }
+     const a=element('a','source-link','인스타그램 원본 보기 ↗');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';foot.append(a);card.append(foot);grid.append(card)
+   }
+ }
+ for(const selector of ['#query','#kind','#status','#info','#pattern','#position'])$(selector).addEventListener(selector==='#query'?'input':'change',()=>{current=1;render()});
+ $('#saved').addEventListener('click',e=>{e.currentTarget.setAttribute('aria-pressed',String(e.currentTarget.getAttribute('aria-pressed')!=='true'));current=1;render()});
+ $('#reset').addEventListener('click',()=>{$('#query').value='';for(const x of ['#kind','#status','#info','#pattern','#position'])$(x).value='';$('#saved').setAttribute('aria-pressed','false');current=1;render()});
+ $('#prev').addEventListener('click',()=>{current--;render();$('#resultTitle').scrollIntoView({block:'start'})});
+ $('#next').addEventListener('click',()=>{current++;render();$('#resultTitle').scrollIntoView({block:'start'})});
+ render();
+})();
+</script></body></html>

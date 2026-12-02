@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+/.desktop/
+*.html.new
+/build/
+/피드-템플릿-도감.html
+/클투-조사-찾아보기.html
+/편집소스/base-cards.json
+/편집소스/scenes.js
+# 현장 사진, 행사별 Figma 원본 및 ZIP은 이 Mac의 로컬 자료로 보관
+/편집소스/assets/*.jpg
+/댕운동회-v2/
+/gapyeong-feed/
+/자료/
